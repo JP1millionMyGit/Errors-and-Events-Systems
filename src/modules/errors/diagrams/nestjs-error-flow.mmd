@@ -1,0 +1,7 @@
+flowchart TD
+  Domain["Error de dominio"] --> Mapper["mapDomainError"]
+  Mapper --> HttpError["HttpError"]
+  HttpError --> Unwrap["unwrapResult"]
+  Unwrap --> Exception["HttpException"]
+  Exception --> Filter["HttpErrorFilter"]
+  Filter --> Response["Respuesta HTTP"]

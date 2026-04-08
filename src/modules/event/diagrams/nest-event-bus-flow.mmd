@@ -1,0 +1,11 @@
+flowchart TD
+  Event["IEvent"] --> Publish["NestEventBus.publish(event)"]
+  Publish --> EmitAsync["EventEmitter2.emitAsync(event.eventName, event)"]
+  EmitAsync --> Result{"¿emitAsync falla?"}
+  Result -->|No| Success["Fin OK"]
+  Result -->|Sí| Log["Logger.error(...)"]
+  Log --> Success
+
+  Batch["events[]"] --> PublishAll["NestEventBus.publishAll(events)"]
+  PublishAll --> ForEach["for..of + await publish(event)"]
+  ForEach --> Success

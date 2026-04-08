@@ -1,0 +1,8 @@
+flowchart TD
+  Start([Inicio]) --> Op["Ejecutar caso de uso"]
+  Op --> Result{"Result"}
+  Result -->|Ok| Map["map / andThen"]
+  Result -->|Err| HandleErr["match (manejar error)"]
+  Map --> ConsumeOk["match (consumir éxito)"]
+  HandleErr --> Response["Respuesta"]
+  ConsumeOk --> Response

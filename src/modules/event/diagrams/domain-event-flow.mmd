@@ -1,0 +1,13 @@
+flowchart TD
+  Command["Caso de uso / comando"] --> Aggregate["AggregateRoot"]
+  Aggregate --> Decision{"¿ocurrió cambio de dominio?"}
+  Decision -->|Sí| Add["addDomainEvent(event)"]
+  Decision -->|No| EndNoEvent["Termina sin eventos"]
+
+  Add --> Pull["pullEvents()"]
+  Pull --> Check{"¿hay eventos?"}
+  Check -->|No| EndNoEvent
+  Check -->|Sí| PublishAll["IEventBus.publishAll(events)"]
+  PublishAll --> PublishOne["publish(event)"]
+  PublishOne --> Handlers["Handlers / listeners"]
+  Handlers --> SideEffects["Proyecciones / Integraciones / Notificaciones"]
